@@ -6,7 +6,7 @@
 
 ## 使用规则
 
-- 本文件按两遍读。开工只读「使用规则」与「词汇索引」；当前任务涉及的词条，按索引锚点或 `grep -n '^\*\*'` 定位后单独读入。
+- 任务涉及业务概念、命名或领域边界时，按词汇索引锚点或 `grep -n '^\*\*'` 定位相关词条。
 - 代码、测试、issue、ADR 和文档使用本文件的 canonical term。
 - 一个概念只保留一个 canonical term。
 - 新概念入门依次判断：代码和运行状态是否已表达该概念；需求或 accepted ADR 是否确认边界；它是否只是现有概念的同义词。前两项有证据且第三项为否时，才新增词条。
@@ -41,6 +41,10 @@ _Avoid_: 控件库、素材库。
 **Prompt Export**
 : 把整个设计或单屏导出为给 AI 编码工具的自然语言 prompt（日/英/中三语），是本产品对外的核心合同。
 _Avoid_: 代码导出（不导出代码，只导出 prompt）。
+
+**风格变体**
+: 同一 Part 类型的可选风格来源。iOS 册 Part 可挂多个风格变体：`hig`（Apple 官方）、`chunui`、`telegram`；每个 Part 有一个默认变体。哪些 Part 配哪些变体由调研后裁决（见 Dimon94/mobile-canvas#8）。M3 册已有 variant 先例（dialog basic/full）。
+_Avoid_: 皮肤、主题（theme 是 Design System 的轴，不是 Part 的风格来源）。
 
 ## 词条详情
 
