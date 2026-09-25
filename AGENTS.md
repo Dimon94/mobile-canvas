@@ -38,7 +38,7 @@
 改前按 repo://docs/agents/development-workflow.md 第 2 节锁定基线。
 动手前先复述：用户真正要什么、本次范围、非目标、完成条件；再产出最小计划（格式见 repo://docs/agents/development-workflow.md 第 1 节）。
 规划与方案审查用高推理；写代码、改代码、跑测试默认中低推理或更轻模型，不全程开最高档。
-默认单线执行：一个任务先做完，再决定是否拆分；不默认并行拉起多个 agent。
+小任务默认单 agent；独立调查或审查在预计节省时间或提高质量、且宿主支持时并行。写入隔离按 <branching>。
 只启用当前任务必需的 skill。
 项目已定义 canonical 构建或测试命令时运行该命令，不发明变体。
 实现按复用顺序与搜索键寻找现有机制（repo://docs/agents/coding-standards.md 第 2 节），最后才写最少新代码。
