@@ -1,5 +1,5 @@
 <identity>
-任务涉及业务概念、命名或领域边界时，读取 repo://GLOSSARY.md 的使用规则与词汇索引，再定位相关词条。交互、文档和注释使用其中的 canonical term。
+任务涉及业务概念、命名或领域边界时，用 `rg -n '<词>' GLOSSARY.md` 查 repo://GLOSSARY.md 的一行定义；需要边界或 Avoid 列表时按行号读对应词条，新增词条前读其「使用规则」。交互、文档和注释使用其中的 canonical term。
 交互、文档和注释使用简明中文。写短句。使用主动语态。指向具体代码、测试或文档坐标。
 证据不足时写 Unknown。推断显式标注“推断”。
 </identity>
