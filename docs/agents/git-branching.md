@@ -18,14 +18,14 @@
 
 ## 工作树流程
 
-herdr 分派的票按以下顺序执行；后一步不能替代前一步。
+herdr 分派的票按以下隔离与集成顺序执行。只执行授权覆盖的动作；验证范围与停止条件统一归 repo://docs/agents/development-workflow.md 第 6 节。
 
 1. **开票。** 把现象或需求收敛为一个可独立验收的票。根因 Unknown 时保持方案中立：验收标准只写可观察结果和设计不变量，实现猜想只进调查记录。在本仓 issue tracker（repo://docs/agents/issue-tracker.md）发布并保留 issue id。完成标准：票含用户现象、可检查验收标准和真实依赖关系。
 2. **建树。** 从目标 main commit 用 `git worktree add` 为该票创建独立 worktree，任务分支随树创建、只存在于树内；主目录保持 main 不动。执行"一票一树一写者"。主 agent 写本树时，后台研究只读；需要写文件的研究使用独立 worktree，或等主 agent 交出写权。完成标准：只过滤本票的 `git worktree list --porcelain` 可确认唯一 branch/path/HEAD，主目录仍是 main 且无本票差异。
-3. **诊断与实现。** 缺陷按 repo://docs/agents/debugging.md、需求按 repo://docs/agents/development-workflow.md 的证据闭环执行。新增测试前先跑最近现有测试。完成标准：同一最小检查先红后绿，focused tests 和 build 通过，一次性 harness 已清理。
+3. **诊断与实现。** 缺陷按 repo://docs/agents/debugging.md，其他变更按 repo://docs/agents/development-workflow.md 执行。完成标准：本票适用检查通过；无法执行的检查已报告缺口，一次性调试产物已清理。
 4. **留存。** 把已通过检查的单一语义边界保存为本地候选提交。无关 dirty path 不被吸收。工具增量（formatter churn、lockfile 更新、生成产物）逐项解释归属，否则丢弃；合并后与意图无法区分。完成标准：候选提交狭且可审计；未经下一步验证不得进入 main。
-5. **真实环境验证。** 按下方 Worktree 环境合同执行，走真实公开入口，同时断言 transport 和业务字段。行为变更对照未改动的主目录基线：行为差异新旧路径各跑一次，视觉差异同一视图各截一次；"应该等价"是声明，基线对照才是证据。完成标准：业务状态、输出身份和外部副作用计数同时通过。
-6. **集成与清理。** 先在本票 worktree 执行 `git rebase main`，冲突在本树解决并重跑本票测试；再回 main，确认无并行任务未提交差异后合入已验证提交。在 main 重跑最小 smoke，把 main commit、验证证据和剩余风险回写票。随后停止本树服务，确认 worktree clean 且提交已进入 main，再移除 worktree 并删除分支。移除前，本树产生的交付物（截图、构建、导出）先写到持久位置或附到票上，并显式说明位置；它们随树删除。完成标准：rebase 后验证仍绿，main 只包含完整已验证提交，无在途代码，票可由证据关闭。单票任务不执行全局 `git worktree prune`。
+5. **真实环境验证（验收需要时）。** 按下方 Worktree 环境合同确认执行身份，通过公开入口验证目标行为。验收要求新旧等价或视觉对照时，在相同输入或视图上比较；业务状态、输出身份和副作用按实际合同断言。完成标准：本票涉及的集成行为有真实入口证据；未涉及此类行为时跳过本步。
+6. **集成与清理。** 先在本票 worktree 执行 `git rebase main`，冲突在本树解决并重跑本票测试；再回 main，确认无并行任务未提交差异后合入已验证提交。在 main 运行本票适用的最小集成检查，把 main commit、验证证据和剩余风险回写票。随后停止本树服务，确认 worktree clean 且提交已进入 main，再移除 worktree 并删除分支。移除前，本树产生的交付物（截图、构建、导出）先写到持久位置或附到票上，并显式说明位置；它们随树删除。完成标准：rebase 后验证仍绿，main 只包含完整已验证提交，无在途代码，票可由证据关闭。单票任务不执行全局 `git worktree prune`。
 
 ## Worktree 环境合同
 
@@ -58,11 +58,11 @@ Worktree 是短期隔离，不是长期资产。三个清理时点：
 
 1. 票收口时（流程第 6 步）：`git worktree remove` + 删本地和远端分支。
 2. 票废弃时：同样移除，不留"以后可能有用"的树。
-3. 每次建树前：先 `git worktree list --porcelain` 和 `git branch` 盘点，发现无主的树和分支先清理再开工。
+3. 每次建树前：用 `git worktree list --porcelain` 和 `git branch` 检查本票的路径与分支冲突。无关或归属不明的树只报告；仅在阻碍本票隔离时暂停相关动作，并取得覆盖具体对象与数据损失风险的清理授权。
 
-完成标准：`git worktree list` 只剩主树和活跃票的树；`git branch` 只剩 main 和活跃票分支。单票任务不执行全局 `git worktree prune`。
+完成标准：本票已收口的树和分支完成获授权的清理，其他任务的资源与改动保持原样。单票任务不执行全局 `git worktree prune`。
 
 ## 检查
 
 - 看到主目录不在 main，或看到没有 worktree 承载的任务分支 = 违反纪律，停下来盘点。
-- 完成标准：主目录 checkout 永远是 main；`git worktree list` 只剩主目录和活跃票的树；`git branch` 的任务分支都能说出绑定的票和所在的树。
+- 完成标准：主目录保持 main；本票的 branch/path/HEAD 与票记录一致，或已完成获授权的收口清理。无关资源不作为本票完成门。

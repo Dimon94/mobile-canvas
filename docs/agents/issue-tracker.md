@@ -8,7 +8,7 @@ https://github.com/Dimon94/mobile-canvas
 
 ## 约定
 
-- **建 issue**：走平台 Web UI；任务明确批准自动化时才用 API。调试闭环（repo://docs/agents/debugging.md 第 8 节）与 wayfinding 认领所需的建单和打标即视为已批准，走平台封装脚本；仅批量建票（如 to-issues 拆分）需逐次确认。
+- **建 issue**：走平台 Web UI；任务明确批准自动化时才用 API。用户已明确选定含建单和打标的调试或 wayfinding 工作流时，复用该授权并按「程序化访问（API）」使用 `gh` CLI。批量建票的授权需覆盖实际目标集合；授权判断归 repo://docs/agents/development-workflow.md 第 8 节。
 - **读 issue**：按项目坐标打开对应 issue 页面。
 - **列 issue**：项目 issue 列表按 label 过滤。
 - **评论/关闭/打标**：用平台 issue 操作。
@@ -16,7 +16,7 @@ https://github.com/Dimon94/mobile-canvas
 
 ## 当 skill 说 "publish to the issue tracker"
 
-在本仓 issue tracker 创建 issue。
+当前任务已授权 issue 写入时，在本仓 issue tracker 创建 issue；否则先给可审阅正文。Skill 的发布步骤本身不授予写入权限。
 
 ## 当 skill 说 "fetch the relevant ticket"
 
@@ -30,7 +30,7 @@ GitHub 上 issue 原生 blocked-by 关系可用，但阻断语义仍以 body 文
 
 ## Wayfinding 编排
 
-/wayfinder 地图与 ticket 在 issue tracker 的表达约定：
+/wayfinder 地图与 ticket 在 issue tracker 的表达约定；以下写动作受当前任务授权约束，查询不授权认领或关闭：
 
 - **map（地图）**：一个 issue，label `wayfinder:map`。
 - **子 ticket**：普通 issue，label `wayfinder:map-<map_iid>`（归属哪张图）+ `wayfinder:research|prototype|grilling|task`（类型）；body 首行写 `Map: #<map_iid>`。

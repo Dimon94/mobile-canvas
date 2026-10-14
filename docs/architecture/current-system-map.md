@@ -80,7 +80,7 @@ canonical 命令（来自 repo://package.json scripts）：
 
 根合同（本文件「当前事实」「链路」「不变量」）变化时同步：
 
-- repo://CONTEXT.md（统一语言）。
+- repo://GLOSSARY.md（统一语言）。
 - 根 repo://AGENTS.md（指针与触发）。
 - 命中模块的 AGENTS.md（L2）与文件内 L3-L6 合同。
 - 架构取舍写 repo://docs/adr/ 新 ADR，不改写已 accepted 的结论。
