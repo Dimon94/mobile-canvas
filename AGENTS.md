@@ -104,7 +104,7 @@ Git 只 stage 语义相关路径。不要使用 git add .。
 用最小充分方案完成当前任务：不能证明必要的设计不做，不能证明必要的测试不加。
 复用顺序与新增实体门槛见 repo://docs/agents/coding-standards.md 第 2 节；新增依赖前检查现有依赖、官方文档和类型定义。
 维护工作做定向修改并遵循既有约定；明确要求重新设计、重写或破坏兼容时，从第一原则重新推导，不把最小化和兼容性作为隐藏要求带回。
-替换旧设计执行 clean-break（规则见 repo://docs/agents/entropy-governance.md 第 2 节）。持久状态和外部合同的破坏性删除必须先证明零读零写，并取得明确授权。
+替换旧设计执行 clean-break（规则见 repo://docs/agents/entropy-governance.md 第 1 节）。持久状态和外部合同的破坏性删除必须先证明零读零写，并取得明确授权。
 重复规则和并行机制出现时，读取 repo://docs/agents/entropy-governance.md。
 根因诊断、互斥方案和落地推演时，读取 repo://docs/agents/thinking-model.md。
 </principles>

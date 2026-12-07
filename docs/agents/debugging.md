@@ -49,7 +49,7 @@
 
 ## 5. 证明根因
 
-根因必须解释现象，其因果链每条边通过 repo://docs/agents/thinking-model.md 第 3 节的边校验。
+根因必须解释现象，其因果链每条边通过 repo://docs/agents/thinking-model.md 第 2 节的边校验。
 
 相关而非因果的因素标为扩散风险，不标为根因。
 
